@@ -1,0 +1,33 @@
+/internal/
+/BRIEF.md
+CLAUDE.local.md
+.env
+.env.*
+!.env.example
+node_modules
+target
+dist
+build
+.next
+.turbo
+artifacts
+*.log
+keys/
+*.key
+*-keypair.json
+.DS_Store
+# Local Fiber node data (holds node keys) and app databases
+.fiber/
+data/
+*.db
+*.db-wal
+*.db-shm
+.playwright/
+test-results/
+playwright-report/
+.next-*/
+*.tsbuildinfo
+next-env.d.ts
+
+# Vercel CLI project link
+.vercel
