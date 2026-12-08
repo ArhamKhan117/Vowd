@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+/* Toggle themes by the data-theme attribute on <html> (set before paint by components/shell/theme.tsx). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Vowd design tokens. The interface is monochrome (ink, paper, greys and hairlines); colour comes
+   from the pictures and from one tone per hold status, so a status reads the same on every screen.
+   Utilities read these variables, so each theme only swaps their values. */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: var(--font-serif-face), "Iowan Old Style", Georgia, serif;
+
+  --color-paper: #ecebe8;
+  --color-surface: #ffffff;
+  --color-sunken: #f0f0ed;
+  --color-ink: #0b0c0e;
+  --color-ink-2: #2a2c31;
+  --color-ink-3: #5f626a;
+  --color-line: #dededa;
+  --color-line-strong: #c9c9c4;
+
+  /* The logo: two half-pills passing each other (two sides, one channel), navy and amber.
+     tools/make_readme_art.py reads these to draw every logo file and the README art. */
+  --color-brand-navy: #1b2a4a;
+  --color-brand-amber: #e9a23b;
+  --color-brand-amber-deep: #b87414;
+  --color-brand-tile: #121a2c;
+
+  /* The primary action: ink on light, paper on dark. */
+  --color-accent: #0b0c0e;
+  --color-accent-hover: #26282c;
+  --color-accent-soft: #e6e6e2;
+  /* Text on a solid accent or status fill. */
+  --color-on-accent: #ffffff;
+  --color-on-fill: #ffffff;
+
+  --color-held: #8a5800;
+  --color-held-bg: #f8efdc;
+  --color-released: #26734a;
+  --color-released-bg: #e8f2eb;
+  --color-kept: #b3261e;
+  --color-kept-bg: #fbecea;
+  --color-returned: #2b3b57;
+  --color-returned-bg: #ebeef3;
+  --color-neutral-chip: #45484f;
+  --color-neutral-chip-bg: #ebebe7;
+
+  --color-banner: #f8efdc;
+  --color-banner-ink: #5b4200;
+  --color-sim: #6d28d9;
+  --color-sim-bg: #efe7fd;
+
+  /* Dashboard bars and gauge tracks. */
+  --color-chart: #0b0c0e;
+  --color-chart-muted: #c9c9c4;
+
+  --radius-card: 12px;
+  --shadow-card: 0 1px 0 rgb(11 12 14 / 0.04), 0 10px 30px -18px rgb(11 12 14 / 0.3);
+}
+
+@layer base {
+  /* The same palette under plain names, for the landing page and console stylesheets
+     (components/landing/landing.css, components/shell/console.css). */
+  :root {
+    --sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --serif: var(--font-serif-face), "Iowan Old Style", Georgia, serif;
+
+    --ground: #ecebe8;
+    --canvas: #f6f6f4;
+    --panel: #ffffff;
+    --panel-2: #fafaf8;
+    --sunk: #f0f0ed;
+    --ink: #0b0c0e;
+    --ink-2: #2a2c31;
+    --muted: #5f626a;
+    --faint: #9b9ea4;
+    --line: #dededa;
+    --line-2: #ebebe7;
+    --line-strong: #c9c9c4;
+    --primary: #0b0c0e;
+    --primary-ink: #ffffff;
+    --primary-hover: #26282c;
+    --focus: #0b0c0e;
+    --ok: #26734a;
+    --ok-bg: #e8f2eb;
+    --ok-line: #cde3d4;
+    --bad: #b3261e;
+    --bad-bg: #fbecea;
+    --bad-line: #f1d1cc;
+    --warn: #8a5800;
+    --warn-bg: #f8efdc;
+    --warn-line: #ecdcb8;
+    --info: #2b3b57;
+    --info-bg: #ebeef3;
+    --info-line: #d6dde8;
+    --ui-shadow-sm: 0 1px 0 rgba(11, 12, 14, 0.04), 0 1px 2px rgba(11, 12, 14, 0.05);
+    --ui-shadow: 0 1px 0 rgba(11, 12, 14, 0.04), 0 10px 30px -18px rgba(11, 12, 14, 0.3);
+    --ui-shadow-lg: 0 40px 80px -30px rgba(11, 12, 14, 0.45), 0 0 0 1px rgba(11, 12, 14, 0.06);
+    --ui-radius: 12px;
+    --ui-radius-sm: 8px;
+  }
+
+  [data-theme="dark"] {
+    --color-paper: #050506;
+    --color-surface: #111214;
+    --color-sunken: #0e0f11;
+    --color-ink: #ededee;
+    --color-ink-2: #c6c8cc;
+    --color-ink-3: #8b8e95;
+    --color-line: #24262a;
+    --color-line-strong: #33363b;
+
+    --color-accent: #f2f2f3;
+    --color-accent-hover: #d9dadc;
+    --color-accent-soft: rgb(255 255 255 / 0.08);
+    --color-on-accent: #0b0c0e;
+    --color-on-fill: #0b0c0e;
+
+    --color-held: #e3b35c;
+    --color-held-bg: rgb(227 179 92 / 0.1);
+    --color-released: #6cc18f;
+    --color-released-bg: rgb(108 193 143 / 0.1);
+    --color-kept: #ef8a80;
+    --color-kept-bg: rgb(239 138 128 / 0.1);
+    --color-returned: #a9b8d4;
+    --color-returned-bg: rgb(169 184 212 / 0.1);
+    --color-neutral-chip: #c6c8cc;
+    --color-neutral-chip-bg: rgb(255 255 255 / 0.07);
+
+    --color-banner: rgb(227 179 92 / 0.08);
+    --color-banner-ink: #e3b35c;
+    --color-sim: #c7aaff;
+    --color-sim-bg: rgb(199 170 255 / 0.12);
+
+    --color-chart: #ededee;
+    --color-chart-muted: #33363b;
+
+    --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.02), 0 20px 40px -24px rgb(0 0 0 / 0.8);
+
+    --ground: #050506;
+    --canvas: #0b0c0d;
+    --panel: #111214;
+    --panel-2: #141518;
+    --sunk: #0e0f11;
+    --ink: #ededee;
+    --ink-2: #c6c8cc;
+    --muted: #8b8e95;
+    --faint: #5f6269;
+    --line: #24262a;
+    --line-2: #1b1d20;
+    --line-strong: #33363b;
+    --primary: #f2f2f3;
+    --primary-ink: #0b0c0e;
+    --primary-hover: #d9dadc;
+    --focus: #f2f2f3;
+    --ok: #6cc18f;
+    --ok-bg: rgba(108, 193, 143, 0.1);
+    --ok-line: rgba(108, 193, 143, 0.24);
+    --bad: #ef8a80;
+    --bad-bg: rgba(239, 138, 128, 0.1);
+    --bad-line: rgba(239, 138, 128, 0.26);
+    --warn: #e3b35c;
+    --warn-bg: rgba(227, 179, 92, 0.1);
+    --warn-line: rgba(227, 179, 92, 0.26);
+    --info: #a9b8d4;
+    --info-bg: rgba(169, 184, 212, 0.1);
+    --info-line: rgba(169, 184, 212, 0.24);
+    --ui-shadow-sm: 0 0 0 1px rgba(255, 255, 255, 0.02);
+    --ui-shadow: 0 0 0 1px rgba(255, 255, 255, 0.02), 0 20px 40px -24px rgba(0, 0, 0, 0.8);
+    --ui-shadow-lg: 0 40px 90px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.06);
+
+    color-scheme: dark;
+  }
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: rgb(120 128 140 / 0.28);
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Mono uppercase label, e.g. [ HOW IT WORKS ]. */
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  /* Faint grid behind empty states. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--color-line) 60%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-line) 60%, transparent) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+/* Visitors who ask for less motion get none: transitions and animations finish at once. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
