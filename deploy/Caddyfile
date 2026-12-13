@@ -1,0 +1,15 @@
+# Caddy terminates TLS for the app and for the hub's WebSocket endpoint.
+# Replace vowd.example.org and hub.vowd.example.org with your domains (both need DNS A records).
+# The app itself sets COOP/COEP and the other security headers (next.config.ts).
+
+vowd.example.org {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:41000
+}
+
+# Browser Fiber nodes dial /dns4/hub.vowd.example.org/tcp/443/wss/p2p/<hub peer id>.
+# Caddy upgrades to WebSocket and forwards to the hub's shared P2P/WS port. Node RPC ports
+# (41011, 41021) are never exposed.
+hub.vowd.example.org {
+	reverse_proxy 127.0.0.1:41010
+}

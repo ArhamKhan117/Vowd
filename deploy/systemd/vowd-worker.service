@@ -1,0 +1,15 @@
+# The worker reconciles every hold from node state on each start before running any job.
+[Unit]
+Description=Vowd worker (holds, guard, settlement, waitlist, treasury)
+After=network-online.target vowd-node@hub.service vowd-node@host.service
+
+[Service]
+User=vowd
+WorkingDirectory=/opt/vowd
+EnvironmentFile=/opt/vowd/.env
+ExecStart=/usr/bin/npx tsx src/worker/main.ts
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
