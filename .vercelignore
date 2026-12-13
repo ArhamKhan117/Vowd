@@ -1,0 +1,16 @@
+# Never upload secrets, node state or private notes to Vercel (the frontend needs none of them).
+.env
+.env.*
+!.env.example
+keys/
+.fiber/
+data/
+internal/
+BRIEF.md
+CLAUDE.local.md
+test-results/
+playwright-report/
+node_modules/
+.next/
+*.db
+*.db-*
