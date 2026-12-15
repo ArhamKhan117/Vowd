@@ -1,0 +1,20 @@
+# Vowd's mainnet Fiber hub, beside the testnet nodes on the same server.
+# Never restart while a hold is live (fnn v0.10.1 hold crash recovery is unmerged).
+[Unit]
+Description=Vowd mainnet Fiber hub
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=vowd
+WorkingDirectory=/opt/vowd-mainnet
+EnvironmentFile=/opt/vowd-mainnet/.env
+Environment=RUST_LOG=info
+ExecStart=/opt/vowd-mainnet/.fiber/bin/fnn -c /opt/vowd-mainnet/.fiber/hub/config.yml -d /opt/vowd-mainnet/.fiber/hub
+Restart=on-failure
+RestartSec=10
+KillSignal=SIGTERM
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target

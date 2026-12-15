@@ -1,0 +1,15 @@
+[Unit]
+Description=Vowd mainnet web app (Next.js)
+After=network-online.target vowd-mainnet-hub.service
+
+[Service]
+User=vowd
+WorkingDirectory=/opt/vowd-mainnet
+EnvironmentFile=/opt/vowd-mainnet/.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/npx next start --port 41032 --hostname 127.0.0.1
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
