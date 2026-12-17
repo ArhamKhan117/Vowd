@@ -7,12 +7,12 @@
 //   npx tsx scripts/e2e/mainnet-journey.ts run [bond CKB, default 10]
 // MAINNET_GUESTS=1 runs guest A only (no no-show); MAINNET_BADGE=0 skips the badge (each costs CKB).
 // When the site runs a watchtower, the run checks the guest's channel is registered with it.
-// Base URL: E2E_BASE (default https://vowd-mainnet.vercel.app). Output: test-results/mainnet-journey/.
+// Base URL: E2E_BASE (default https://mainnet.vowd.online). Output: test-results/mainnet-journey/.
 import { chromium, type BrowserContext, type Page } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-const BASE = (process.env.E2E_BASE ?? "https://vowd-mainnet.vercel.app").replace(/\/$/, "");
+const BASE = (process.env.E2E_BASE ?? "https://mainnet.vowd.online").replace(/\/$/, "");
 const OUT = "test-results/mainnet-journey";
 const PROFILES = path.resolve("data/profiles");
 const HOST_PROFILE = path.join(PROFILES, "mainnet-host");

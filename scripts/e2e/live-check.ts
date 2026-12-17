@@ -3,14 +3,14 @@
 // fresh Chrome profile (virtual passkey with PRF, real browser Fiber node on testnet) reserves and
 // locks, leaves the ticket open and idle for a while (a real guest waits for the door), and the
 // door scan must still flip the ticket screen to "Released".
-//   npx tsx scripts/e2e/live-check.ts https://vowd-rsvp.vercel.app [idle minutes, default 8]
+//   npx tsx scripts/e2e/live-check.ts https://vowd.online [idle minutes, default 8]
 // Screenshots and summary: test-results/live-check/.
 import { chromium, type Page } from "@playwright/test";
 import { appendFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-const BASE = (process.argv[2] ?? "https://vowd-rsvp.vercel.app").replace(/\/$/, "");
+const BASE = (process.argv[2] ?? "https://vowd.online").replace(/\/$/, "");
 const IDLE_MIN = Number(process.argv[3] ?? 8);
 const OUT = "test-results/live-check";
 const MIN = 60_000;

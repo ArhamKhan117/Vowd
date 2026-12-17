@@ -1,6 +1,7 @@
 // The network this site was built for. Each Vowd site (testnet, mainnet) is its own deployment,
 // so the pages know their network at build time; next.config.ts copies FIBER_MODE into it.
 import { networkInfo, networkOf, type FiberMode, type NetworkInfo } from "@/lib/shared/network";
+import { SITE_URLS } from "@/lib/shared/project-facts";
 
 export const SITE_MODE: FiberMode = ((): FiberMode => {
   const v = process.env.NEXT_PUBLIC_VOWD_FIBER_MODE;
@@ -24,3 +25,9 @@ export const SITE_LINKS: { network: "testnet" | "mainnet"; url: string }[] = (pr
   .map((p) => /^(testnet|mainnet)=(https?:\/\/[^\s,]+)$/.exec(p))
   .filter((m): m is RegExpExecArray => m !== null)
   .map((m) => ({ network: m[1] as "testnet" | "mainnet", url: m[2]!.replace(/\/+$/, "") }));
+
+/** This site's public address: from VOWD_NETWORK_LINKS when set, else Vowd's own domain for the network. */
+export const SITE_URL: string =
+  SITE_MODE === "sim"
+    ? "http://localhost:41000"
+    : (SITE_LINKS.find((l) => l.network === SITE_NETWORK.network)?.url ?? SITE_URLS[SITE_NETWORK.network]);

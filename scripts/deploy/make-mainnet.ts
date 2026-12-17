@@ -5,7 +5,7 @@
 // and the receiving node's invoice-only token are generated here, written outside the repository
 // and never printed.
 //   npx tsx scripts/deploy/make-mainnet.ts --ip 34.22.178.99 --app-ip 10.132.0.2 --receiver-ip 10.132.0.3 \
-//     --public-url https://vowd-mainnet.vercel.app --testnet-url https://vowd-rsvp.vercel.app \
+//     --public-url https://mainnet.vowd.online --testnet-url https://vowd.online \
 //     --hosts host@example.org --out /path/outside/repo
 // Then: copy <out>/app to the app server and run `sudo bash mainnet-bootstrap.sh` in it; copy
 // <out>/receiver to the receiving server and run `sudo bash receiver-bootstrap.sh` in it.

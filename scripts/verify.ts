@@ -132,12 +132,24 @@ async function main(): Promise<void> {
     return "5 pages";
   });
   await claim("Core pages render", async () => {
-    const pages = ["/", "/e/judge-demo", "/check", "/host/login", "/how-it-runs", "/log/judge-demo", "/me"];
+    const pages = ["/", "/e/judge-demo", "/check", "/host/login", "/how-it-runs", "/log/judge-demo", "/me", "/llms.txt", "/llms-full.txt", "/sitemap.xml", "/robots.txt"];
     for (const p of pages) {
       const res = await get(p);
       if (res.status !== 200) throw new Error(`${p} -> ${res.status}`);
     }
     return `${pages.length} pages 200`;
+  });
+  await claim("The MCP server answers initialize and lists its read-only tools", async () => {
+    const rpc = async (body: unknown) => {
+      const res = await fetch(`${BASE}/api/mcp`, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream" }, body: JSON.stringify(body) });
+      if (!res.ok) throw new Error(`/api/mcp -> ${res.status}`);
+      return (await res.json()) as { result?: { protocolVersion?: string; tools?: { name: string }[] } };
+    };
+    const init = await rpc({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "verify", version: "1" } } });
+    const list = await rpc({ jsonrpc: "2.0", id: 2, method: "tools/list" });
+    const tools = list.result?.tools?.map((t) => t.name) ?? [];
+    if (!init.result?.protocolVersion || tools.length < 7) throw new Error(`initialize or tools/list incomplete (${tools.length} tools)`);
+    return `protocol ${init.result.protocolVersion}, ${tools.length} tools`;
   });
   const health = await getJson<{ ok: boolean; mode: string; hub: { ok: boolean; pubkey?: string }; worker: { heartbeatAt: number | null } }>("/api/health").catch(() => null);
   await claim("App reaches the hub and the worker is alive", () => {

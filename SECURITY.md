@@ -91,7 +91,7 @@ This page describes how that is enforced and how it is checked.
 
 ## Tests
 
-- 639 automated tests in 79 files, all passing: unit, API, job and feature tests on the Fiber simulator with a controllable clock, including race tests around check-in, settlement, late arrivals, minimum-seat decisions, two-part bonds, approvals, waived bonds, destinations, stablecoin routing, badge minting after a crash, and the mainnet limits.
+- 644 automated tests in 80 files, all passing: unit, API, job and feature tests on the Fiber simulator with a controllable clock, including race tests around check-in, settlement, late arrivals, minimum-seat decisions, two-part bonds, approvals, waived bonds, destinations, stablecoin routing, badge minting after a crash, and the mainnet limits.
 - Type checking and linting are clean (`npm run typecheck`, `npm run lint` with zero warnings).
 - `npm run verify` runs all of the above and then checks every claim in the README against the running system, including a real-browser judge path.
 - On Fiber testnet: the full guest and host journey, a guest offline at the door, a server crash before a no-show settle, a hold left until its deadline, online codes and the waitlist, an event cancelled for missing its minimum seats, late arrivals after the doors close, a guest who waits on an open ticket before the door scan, approval and decline, a trusted guest with no bond, a partial forfeit, a kept bond sent to another node, a stablecoin bond, an attendance badge, the mainnet channel sizes, and a staged cheat that Vowd's watchtower caught, paying the whole channel to the guest.

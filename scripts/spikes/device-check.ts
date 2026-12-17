@@ -4,7 +4,7 @@
 //   iphone:  WebKit (Safari's engine) with iPhone 15 emulation. Playwright cannot give WebKit a
 //            passkey, so the passkey step is expected to fail here; isolation, the WASM Fiber node and
 //            the hub WebSocket are real tests of the engine. Only a real iPhone answers the passkey.
-//   CHECK_URL=https://vowd-rsvp.vercel.app/check npx tsx scripts/spikes/device-check.ts [android|iphone|desktop ...]
+//   CHECK_URL=https://vowd.online/check npx tsx scripts/spikes/device-check.ts [android|iphone|desktop ...]
 // On macOS 14 Playwright's WebKit is frozen at build 2251, which only Playwright 1.60 drives; run the
 // iphone profile from a scratch install of playwright@1.60.0 there (newer macOS or Linux: any version).
 // Screenshots: test-results/device-check/.

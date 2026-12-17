@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Fiber%20testnet-live-1f3560" alt="Fiber testnet: live">
   <img src="https://img.shields.io/badge/Fiber%20mainnet-tested%20end%20to%20end-e9a23b" alt="Fiber mainnet: tested end to end">
   <img src="https://img.shields.io/badge/watchtower-on-1f3560" alt="Watchtower: on">
-  <img src="https://img.shields.io/badge/tests-639%20passing-2e7d32" alt="Tests: 639 passing">
+  <img src="https://img.shields.io/badge/tests-644%20passing-2e7d32" alt="Tests: 644 passing">
   <img src="https://img.shields.io/badge/fnn-v0.10.1-1b2a4a" alt="fnn v0.10.1">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-555555" alt="Licence: MIT"></a>
 </p>
@@ -24,14 +24,24 @@ The host gets a headcount they can plan around and a signed attendance log they 
 
 | | |
 |---|---|
-| **Testnet** | https://vowd-rsvp.vercel.app, live with test CKB |
-| **Mainnet** | https://vowd-mainnet.vercel.app, live with real CKB and tested end to end; invite only while it grows |
-| **Judge event** | https://vowd-rsvp.vercel.app/e/judge-demo, always open; its holds are returned automatically after 2 hours |
-| **Device check** | https://vowd-rsvp.vercel.app/check tells any browser whether it can run the wallet |
+| **Testnet** | https://vowd.online, live with test CKB |
+| **Mainnet** | https://mainnet.vowd.online, live with real CKB and tested end to end; invite only while it grows |
+| **Judge event** | https://vowd.online/e/judge-demo, always open; its holds are returned automatically after 2 hours |
+| **Device check** | https://vowd.online/check tells any browser whether it can run the wallet |
 | **How it runs** | `/how-it-runs` on each site, linked from the banner on every public page and from the host console's footer |
 | **Source** | https://github.com/ArhamKhan117/Vowd, open source under the [MIT licence](LICENSE) |
+| **For AI agents** | https://vowd.online/llms.txt (a map of the project), [`/llms-full.txt`](https://vowd.online/llms-full.txt) (all docs in one file), and a read-only MCP server at `https://vowd.online/api/mcp` |
 
 Desktop Chrome works best for the guest wallet; hosts and the door scanner work on any phone (see [Known limits](#known-limits)).
+
+### For AI agents and reviewers
+
+- **MCP server:** `claude mcp add --transport http vowd https://vowd.online/api/mcp`.
+  Seven read-only tools, no sign-in: `vowd_overview`, `list_open_events`, `get_event`, `get_attendance_log` (signed log and whether it verifies), `network_status`, `onchain_proofs` and `judge_walkthrough`.
+  The mainnet site serves the same server at `https://mainnet.vowd.online/api/mcp`.
+- **Public API:** `GET /api/health`, `/api/public/feed`, `/api/events/{slug}`, `/api/log/{slug}` and `/api/hub-info` answer without sign-in on both sites.
+- **Machine-readable pages:** `/llms.txt`, `/llms-full.txt`, `/sitemap.xml` and `/robots.txt` on both sites; [AGENTS.md](AGENTS.md) is the guide for coding agents.
+- **Check the claims:** `npm run verify -- --base https://vowd.online --skip-tests --ui` checks every claim in this README against the live site, including a real-browser hold and release.
 
 ## Try it
 
@@ -191,7 +201,7 @@ The same code runs on both networks; every network-specific value (invoice and a
 
 | | Testnet | Mainnet |
 |---|---|---|
-| Site | https://vowd-rsvp.vercel.app | https://vowd-mainnet.vercel.app |
+| Site | https://vowd.online | https://mainnet.vowd.online |
 | Money | test CKB from Vowd's treasury | real CKB, sponsored by Vowd's treasury (about 6,450 CKB at launch) |
 | Hosts | anyone, plus demo host accounts | invited hosts, every event behind its invite link |
 | Limits | none beyond Fiber's | bonds up to 20 CKB, events up to 10 seats, 10 live holds, a fixed gift budget, one pause switch |

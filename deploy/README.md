@@ -94,6 +94,9 @@ Browser Fiber nodes dial the hub directly over WebSocket on the VM.
    Vercel holds no secrets; `.vercelignore` keeps `.env`, `keys/`, node state and private notes out of the upload, and `vercel.json` names the Next.js framework.
 5. Check: `npm run verify -- --base https://<vercel domain> --skip-tests --ui`, then `npx tsx scripts/e2e/live-check.ts https://<vercel domain> 8` (demo host, event, a first-time guest who waits 8 minutes on the ticket, door scan).
 6. Ops scripts that read the database (`npm run sessions`, `npm run host-link`, `npm run metrics`) run on the VM in `/opt/vowd` as the `vowd` user.
+7. Custom domain (Vowd uses `vowd.online` for testnet and `mainnet.vowd.online` for mainnet, on Cloudflare): add each domain to its Vercel project (`vercel domains add <domain> <project>`), then create the DNS records Vercel asks for with the proxy off (DNS only): `A @ 76.76.21.21` for the apex and `CNAME <sub> cname.vercel-dns.com` for subdomains.
+   Set `VOWD_PUBLIC_URL` in the backend's `.env` to the site's address (email links use it), set `VOWD_NETWORK_LINKS` on both Vercel projects and both backends to `testnet=<testnet address>,mainnet=<mainnet address>`, then redeploy.
+   A guest's wallet and passkey belong to the site's address, so wallets made on an older address stay there.
 
 The proxy header is `x-vercel-forwarded-for`, set by the bundle.
 Nodes run under systemd here, so `npm run nodes:status` reports them as running because their RPC answers (there is no `fnn.pid`).

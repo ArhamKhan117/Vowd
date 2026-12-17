@@ -13,7 +13,7 @@
 // Against a hosted deployment (for example mainnet, with real CKB): the host is the one signed in
 // in DRILL_HOST_PROFILE (see mainnet-journey.ts signin), events are invite-only links, and the
 // checks read the server's database read-only over SSH (DRILL_REMOTE="<vm> <zone> <project> <app dir>").
-//   E2E_BASE_URL=https://vowd-mainnet.vercel.app DRILL_HOST_PROFILE=data/profiles/mainnet-host DRILL_BOND=10 \
+//   E2E_BASE_URL=https://mainnet.vowd.online DRILL_HOST_PROFILE=data/profiles/mainnet-host DRILL_BOND=10 \
 //     DRILL_REMOTE="vowd europe-west1-b <project> /opt/vowd-mainnet" npx tsx scripts/e2e/recovery-drill.ts
 import Database from "better-sqlite3";
 import { chromium, type Page } from "@playwright/test";
