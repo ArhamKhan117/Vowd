@@ -96,6 +96,7 @@ Browser Fiber nodes dial the hub directly over WebSocket on the VM.
 6. Ops scripts that read the database (`npm run sessions`, `npm run host-link`, `npm run metrics`) run on the VM in `/opt/vowd` as the `vowd` user.
 7. Custom domain (Vowd uses `vowd.online` for testnet and `mainnet.vowd.online` for mainnet, on Cloudflare): add each domain to its Vercel project (`vercel domains add <domain> <project>`), then create the DNS records Vercel asks for with the proxy off (DNS only): `A @ 76.76.21.21` for the apex and `CNAME <sub> cname.vercel-dns.com` for subdomains.
    Set `VOWD_PUBLIC_URL` in the backend's `.env` to the site's address (email links use it), set `VOWD_NETWORK_LINKS` on both Vercel projects and both backends to `testnet=<testnet address>,mainnet=<mainnet address>`, then redeploy.
+   The watchtower gateways read their allowed sites when they start: add any older addresses to `WATCHTOWER_ALLOWED_ORIGINS` in the same `.env` (wallets made there keep reporting), then `sudo systemctl restart vowd-watchtower-gateway vowd-mainnet-watchtower-gateway`.
    A guest's wallet and passkey belong to the site's address, so wallets made on an older address stay there.
 
 The proxy header is `x-vercel-forwarded-for`, set by the bundle.
