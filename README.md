@@ -224,7 +224,8 @@ The mainnet site refuses to start with demo host accounts, a public dev mailbox 
 - Vowd never restarts a Fiber node while a hold is live, because fnn v0.10.1 does not recover held TLCs across a restart.
 - Vowd runs both the hub and the watchtower, so the watchtower protects guests from a broken or hacked hub, not from Vowd itself.
 - Testnet stand-ins, marked where they appear: bond money is test CKB sent by Vowd's treasury (so Vowd reports who turned up, not how much a bond changes it); USD figures are labels over CKB; vUSD is Vowd's own test token; demo host accounts receive on a node Vowd operates; simulated mode (`npm run local`) says so on every page.
-- Email goes through Resend when `MAIL_PROVIDER=resend` is configured; otherwise to a dev mailbox at `/dev/mailbox`, and the site says so.
+- Email: mainnet sends real email through Resend from `tickets@mail.vowd.online` (DKIM, SPF and DMARC set).
+  Testnet keeps a dev mailbox at `/dev/mailbox`, so anyone can sign in as a demo host without email, and the site says so.
 - Mainnet is invite only, with the limits in the table above.
 
 ## Architecture
