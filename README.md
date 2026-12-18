@@ -30,6 +30,8 @@ The host gets a headcount they can plan around and a signed attendance log they 
 | **Device check** | https://vowd.online/check tells any browser whether it can run the wallet |
 | **How it runs** | `/how-it-runs` on each site, linked from the banner on every public page and from the host console's footer |
 | **Source** | https://github.com/ArhamKhan117/Vowd, open source under the [MIT licence](LICENSE) |
+| **Demo video** | https://youtu.be/295sLaY3WO0, five minutes: the host side on testnet, then a real guest run on CKB mainnet |
+| **X** | https://x.com/UseVowd |
 | **For AI agents** | https://vowd.online/llms.txt (a map of the project), [`/llms-full.txt`](https://vowd.online/llms-full.txt) (all docs in one file), and a read-only MCP server at `https://vowd.online/api/mcp` |
 
 Desktop Chrome works best for the guest wallet; hosts and the door scanner work on any phone (see [Known limits](#known-limits)).

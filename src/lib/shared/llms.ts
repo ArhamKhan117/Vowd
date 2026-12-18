@@ -2,6 +2,7 @@
 // (llmstxt.org format). /llms-full.txt appends the README, the security notes and the host guide.
 import type { Network } from "./network";
 import {
+  DEMO_VIDEO_URL,
   EXPLORERS,
   JUDGE_EVENT_SLUG,
   JUDGE_STEPS,
@@ -13,6 +14,7 @@ import {
   SITE_URLS,
   SUMMARY,
   TAGLINE,
+  X_URL,
   proofUrl,
 } from "./project-facts";
 
@@ -32,6 +34,8 @@ export function llmsText(network: Network, siteUrl: string): string {
     "## Start here",
     "",
     `- [README](${REPO_URL}#readme): what Vowd is, how it uses Fiber, measured results on testnet and mainnet, known limits, architecture`,
+    `- [Demo video](${DEMO_VIDEO_URL}): five minutes, the host side on testnet and a real guest run on CKB mainnet`,
+    `- [Vowd on X](${X_URL}): news and updates`,
     `- [Source code](${REPO_URL}): Next.js 16 app, worker, SQLite, Fiber nodes (fnn v0.10.1), fiber-js 0.10.1 in the browser; MIT licence`,
     `- [Full text for models](${siteUrl}/llms-full.txt): this file plus the README, security notes and host guide in one document`,
     `- [How Vowd runs on ${network}](${siteUrl}/how-it-runs): what is live and what is a labelled stand-in`,

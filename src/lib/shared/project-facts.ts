@@ -9,6 +9,8 @@ export const SUMMARY =
   "Vowd gives free events refundable RSVP bonds on the Fiber Network (CKB). A guest reserves a seat by locking a small bond as a Fiber hold invoice from a wallet that runs inside their browser and unlocks with a passkey. At the door the host scans the guest in and the hold is cancelled at once: nothing moves and there is no fee. A no-show's hold goes to the host after a grace period, and a seat released in time goes to the waitlist.";
 
 export const REPO_URL = "https://github.com/ArhamKhan117/Vowd";
+export const DEMO_VIDEO_URL = "https://youtu.be/295sLaY3WO0";
+export const X_URL = "https://x.com/UseVowd";
 export const SITE_URLS: Record<Network, string> = {
   testnet: "https://vowd.online",
   mainnet: "https://mainnet.vowd.online",

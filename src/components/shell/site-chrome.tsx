@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { NetworkSwitcher, networkSwitcherShown } from "@/components/network-switcher";
 import { cx } from "@/components/ui";
 import { SITE_LINKS, SITE_MODE, SITE_NETWORK, isMainnetSite } from "@/lib/client/network";
-import { REPO_URL } from "@/lib/shared/project-facts";
+import { DEMO_VIDEO_URL, REPO_URL, X_URL } from "@/lib/shared/project-facts";
 import { ThemeSwitch } from "./theme";
 import "./site-chrome.css";
 
@@ -166,6 +166,8 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     links: [
       ...otherSites,
       { label: "Source on GitHub", href: REPO_URL, external: true },
+      { label: "Demo video", href: DEMO_VIDEO_URL, external: true },
+      { label: "Vowd on X", href: X_URL, external: true },
       { label: "For AI agents (llms.txt)", href: "/llms.txt" },
       { label: "Fiber Network", href: "https://github.com/nervosnetwork/fiber", external: true },
       { label: "CKB explorer", href: isMainnetSite ? "https://explorer.nervos.org" : "https://testnet.explorer.nervos.org", external: true },
