@@ -37,6 +37,9 @@ export const ONCHAIN_PROOFS: OnchainProof[] = [
   { what: "Mainnet attendance badge (Spore) minted for a checked-in guest", network: "mainnet", path: "/dob-info/0xf1f9fb9cee054c2145172fb821cc44a5c0f371278e6a51a5360bb75bf7cc0c92/0x21723b1e287d1468cb15ff58ee43bc14a9669cd269b42ac5283ad1cebc253e95", at: "2026-12-15T05:52:33.744Z" },
   { what: "Mainnet wallet recovery: the watchtower settles the lost channel", network: "mainnet", path: tx("0x1f033dc5c4297c9f210eb8a4fd62d783a94d353970265b1d64f366317373d372"), at: "2026-12-16T01:03:22.586Z" },
   { what: "Mainnet wallet recovery: 149.99998905 CKB forwarded back to the guest", network: "mainnet", path: tx("0xc0f5fe562d4acaec1ff8f1d342669c76c0f92863b785b991a5e44dcdddc19d43"), at: "2026-12-16T01:04:34.221Z" },
+  { what: "Demo video, mainnet: Vowd's treasury funds a fresh guest wallet (215 CKB)", network: "mainnet", path: tx("0xef3f0936e24f9f4c9d46166af54245b2127695a09a5727f872d38555a1bdc029"), at: "2026-12-17T10:36:28.037Z" },
+  { what: "Demo video, mainnet: the guest's private 150 CKB channel to Vowd's hub is funded", network: "mainnet", path: tx("0x1842e4e595a16075ea27e736ca9b1931548a8bebe1044de6791eed215a31dfbe"), at: "2026-12-17T10:37:57.174Z" },
+  { what: "Demo video, mainnet: the checked-in guest's attendance badge (Spore) is minted", network: "mainnet", path: tx("0x6043731a0440d936b71449900ba0c9e19819f4611975c48d5769bc0ec432ed4f"), at: "2026-12-17T10:42:16.574Z" },
 ];
 
 export const EXPLORERS: Record<Network, string> = {

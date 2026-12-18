@@ -31,6 +31,7 @@ The host gets a headcount they can plan around and a signed attendance log they 
 | **How it runs** | `/how-it-runs` on each site, linked from the banner on every public page and from the host console's footer |
 | **Source** | https://github.com/ArhamKhan117/Vowd, open source under the [MIT licence](LICENSE) |
 | **Demo video** | https://youtu.be/295sLaY3WO0, five minutes: the host side on testnet, then a real guest run on CKB mainnet |
+| **On-chain proofs** | [docs/onchain-proofs.md](docs/onchain-proofs.md): every real transaction behind the demo and the drills, on the CKB explorer |
 | **X** | https://x.com/UseVowd |
 | **For AI agents** | https://vowd.online/llms.txt (a map of the project), [`/llms-full.txt`](https://vowd.online/llms-full.txt) (all docs in one file), and a read-only MCP server at `https://vowd.online/api/mcp` |
 
