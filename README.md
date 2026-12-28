@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Fiber%20testnet-live-1f3560" alt="Fiber testnet: live">
   <img src="https://img.shields.io/badge/Fiber%20mainnet-tested%20end%20to%20end-e9a23b" alt="Fiber mainnet: tested end to end">
   <img src="https://img.shields.io/badge/watchtower-on-1f3560" alt="Watchtower: on">
-  <img src="https://img.shields.io/badge/tests-644%20passing-2e7d32" alt="Tests: 644 passing">
+  <img src="https://img.shields.io/badge/tests-649%20passing-2e7d32" alt="Tests: 649 passing">
   <img src="https://img.shields.io/badge/fnn-v0.10.1-1b2a4a" alt="fnn v0.10.1">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-555555" alt="Licence: MIT"></a>
 </p>
@@ -163,7 +163,7 @@ Vowd runs its own fnn v0.10.1 hub, receiving node and watchtower node, and guest
 | **Minimum seats** | `cancel_invoice` | At the decision time an event short of its minimum is cancelled and every hold released. |
 | **Partial forfeits** | two hold invoices | A hold invoice is all or nothing, so a bond with a late share is two invoices paid one after the other; if either fails, the other is cancelled. |
 | **Stablecoin bonds** | `udt_type_script` | The invoice carries the stablecoin's type script and is paid over a UDT channel next to the guest's CKB channel. |
-| **Badges** | Spore (DOB) | One Spore per checked-in guest, in one cluster per event; the transaction is stored before it is broadcast, so a crash never mints twice. |
+| **Badges** | Spore (DOB) | One Spore per checked-in guest, in one cluster per event; the transaction is stored before it is broadcast, so a crash never mints twice. On testnet, `VOWD_BADGE_KIND=sorus` gives new events [Sorus](https://github.com/LusoCryptoLabs/sorus) badges instead: no CKB locked for a badge, and a guest cannot give theirs away. |
 | **Deadline guard** | `pending_tlcs` | fnn fails a held TLC back at its expiry minus about 161 minutes; Vowd reads the real expiry and resolves every hold at least 30 minutes earlier. |
 | **Reconciliation** | `get_invoice` | On every start the worker rebuilds each hold from node state before any job runs. |
 | **Watchtower** | `standalone_watchtower_rpc_url` | Each browser node streams its channel states to Vowd's watchtower, which claims the channel for the guest if an old state is published. |

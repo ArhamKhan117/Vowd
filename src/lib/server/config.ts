@@ -70,6 +70,11 @@ const schema = z.object({
    * mainnet, where they cost real CKB and must be switched on with "on".
    */
   VOWD_BADGES: z.enum(["on", "off"]).optional(),
+  /**
+   * What a new event's badges are: a Spore each, or Sorus badges, which lock no CKB (testnet only).
+   * An event keeps the kind its first badge had.
+   */
+  VOWD_BADGE_KIND: z.enum(["spore", "sorus"]).default("spore"),
   /** Badges collected per rolling 24 hours across every event. */
   BADGES_PER_DAY: z.coerce.number().int().nonnegative().default(50),
   /** Badges one event may ever give out. */
@@ -213,6 +218,7 @@ function finish(d: Parsed): Config {
     if (d.VOWD_DEV_MAILBOX === "1") refuse("VOWD_DEV_MAILBOX must be off (it would publish sign-in links)");
     if (d.VOWD_HOST_ALLOWLIST.length === 0) refuse("VOWD_HOST_ALLOWLIST must name the hosts allowed to sign in");
     if (d.VOWD_STABLECOIN && d.VOWD_STABLECOIN_GIFT_BUDGET <= 0) refuse("VOWD_STABLECOIN_GIFT_BUDGET must be positive when a stablecoin is enabled");
+    if (d.VOWD_BADGE_KIND === "sorus") refuse("VOWD_BADGE_KIND=sorus is for testnet only");
     if (d.VOWD_BADGES === "on" && d.VOWD_BADGE_BUDGET_CKB <= 0) refuse("VOWD_BADGE_BUDGET_CKB must be positive when VOWD_BADGES is on");
     if (limits.maxBondCkb <= 0 || limits.maxCapacity <= 0 || limits.maxLiveHolds <= 0 || limits.giftBudgetCkb <= 0)
       refuse("VOWD_MAX_BOND_CKB, VOWD_MAX_CAPACITY, VOWD_MAX_LIVE_HOLDS and VOWD_GIFT_BUDGET_CKB must be positive");
