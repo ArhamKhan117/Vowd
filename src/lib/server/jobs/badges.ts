@@ -87,7 +87,7 @@ export interface BadgeChain {
   /**
    * Builds and signs one transaction creating these clusters (owned by the treasury), calls
    * `record` with it, and only if `record` returns broadcasts it. Ids and type hashes follow the
-   * order of `specs`.
+   * order of `specs`. It may record only the first ones; the others wait for the next run.
    */
   createClusters(specs: ClusterSpec[], record: (built: BuiltBadgeTx & { clusters: { id: string; typeHash: string; capacity: bigint }[] }) => void): Promise<void>;
   /** The same for badges: one spore per spec, at the spec's address, in the spec's cluster. */

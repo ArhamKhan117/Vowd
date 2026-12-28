@@ -55,7 +55,14 @@ async function makeTreasury(ctx: Ctx): Promise<(Treasury & TreasuryChainAccess) 
 async function makeBadgeChain(ctx: Ctx, treasury: TreasuryChainAccess | null): Promise<BadgeChain | null> {
   if (!treasury || ctx.fiber.mode === "sim") return null;
   const { createBadgeChain } = await import("@/lib/server/ckb/badge-chain");
-  return createBadgeChain({ treasury, network: ctx.fiber.mode });
+  const spore = createBadgeChain({ treasury, network: ctx.fiber.mode });
+  if (ctx.fiber.mode !== "testnet") return spore;
+  // Sorus is loaded when it is chosen, or while an event already has its badges there.
+  const createWith = ctx.config.VOWD_BADGE_KIND;
+  const used = ctx.db.prepare("SELECT 1 FROM badge_clusters WHERE cluster_id LIKE 'sorus:%' LIMIT 1").get() !== undefined;
+  if (createWith === "spore" && !used) return spore;
+  const { createSorusBadgeChain } = await import("@/lib/server/ckb/sorus-badge-chain");
+  return createSorusBadgeChain({ treasury, network: ctx.fiber.mode, spore, createWith });
 }
 
 function readReconciliation(ctx: Ctx): ReconcileSummary | null {
